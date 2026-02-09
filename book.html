@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Appointment</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+
+.booking-section {
+  min-height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url(bookimg.jfif);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+
+.booking-form {
+  background: #ffffff;
+  padding: 30px;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.booking-form h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #0b3c49;
+}
+
+.booking-form p {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #555;
+}
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.booking-form textarea {
+  resize: none;
+  height: 90px;
+}
+
+.booking-form button {
+  width: 100%;
+  padding: 12px;
+  background: #1abc9c;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.booking-form button:hover {
+  background: #16a085;
+}
+
+.success-msg {
+  margin-top: 15px;
+  text-align: center;
+  color: green;
+  font-size: 14px;
+}
+
+
+@media (max-width: 480px) {
+  .booking-form {
+    padding: 20px;
+  }
+}
+</style>
+<body>
+
+<section class="booking-section">
+  <div class="booking-form">
+    <h2>Book an Appointment</h2>
+    <p>Fill the form and we will contact you soon</p>
+
+    <form id="appointmentForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+
+      <select id="department" required>
+        <option value="">Select Department</option>
+        <option>Physiotherapy</option>
+        <option>Chiropractic</option>
+        <option>Massage Therapy</option>
+        <option>Cold Laser Therapy</option>
+        <option>Routine Checkup</option>
+        <option>Dental Checkup</option>
+        <option>Dermatologist Appointment</option>
+        <option>Neurologist Appointment</option>
+        <option>Cardiologist Appointment</option>
+      </select>
+
+      <input type="date" id="date" required>
+
+      <textarea id="message" placeholder="Your Message (Optional)"></textarea>
+
+      <button type="submit">BOOK NOW</button>
+    </form>
+
+    <p class="success-msg" id="successMsg"></p>
+  </div>
+</section>
+
+<script>
+document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("phone").value;
+  const department = document.getElementById("department").value;
+  const date = document.getElementById("date").value;
+
+  if (name === "" || phone === "" || department === "" || date === "") {
+    alert("Please fill all required fields");
+    return;
+  }
+
+  document.getElementById("successMsg").innerText =
+    "Your appointment request has been submitted successfully!";
+
+  this.reset();
+});
+
+
+</script>
+</body>
+</html>
